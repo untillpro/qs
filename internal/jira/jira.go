@@ -18,8 +18,8 @@ import (
 // - ok: A boolean indicating whether a JIRA ticket ID was found.
 func GetJiraTicketIDFromArgs(args ...string) (jiraTicketID string, ok bool) {
 	// Define a regular expression to match JIRA issue URLs
-	// The regex matches URLs like "https://<subdomain>.atlassian.net/browse/<ISSUE-KEY>"
-	re := regexp.MustCompile(`https://[a-zA-Z0-9-]+\.atlassian\.net/browse/([A-Z]+-[A-Z0-9-]+)`)
+	// Match both /browse/<ISSUE-KEY> and /jira/browse/<ISSUE-KEY> paths.
+	re := regexp.MustCompile(`https://[a-zA-Z0-9-]+\.atlassian\.net/(?:jira/)?browse/([A-Z]+-[A-Z0-9-]+)`)
 	for _, arg := range args {
 		// Check if the argument matches the pattern
 		if matches := re.FindStringSubmatch(arg); matches != nil {

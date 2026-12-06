@@ -128,6 +128,14 @@ func TestParseIssueFromArgs(t *testing.T) {
 			wantText: "",
 		},
 		{
+			name:     "Fetchable URL only - Jira with jira path prefix",
+			args:     []string{"https://untill.atlassian.net/jira/browse/AIR-5431"},
+			wantType: Jira,
+			wantID:   "AIR-5431",
+			wantURL:  "https://untill.atlassian.net/jira/browse/AIR-5431",
+			wantText: "",
+		},
+		{
 			name:     "Text only",
 			args:     []string{"some-feature-branch"},
 			wantType: FreeForm,
@@ -148,6 +156,14 @@ func TestParseIssueFromArgs(t *testing.T) {
 			wantType: Jira,
 			wantID:   "AIR-270",
 			wantURL:  "https://untill.atlassian.net/browse/AIR-270",
+			wantText: "Fix bug",
+		},
+		{
+			name:     "Text + Jira URL with jira path prefix",
+			args:     []string{"Fix bug https://untill.atlassian.net/jira/browse/AIR-5431"},
+			wantType: Jira,
+			wantID:   "AIR-5431",
+			wantURL:  "https://untill.atlassian.net/jira/browse/AIR-5431",
 			wantText: "Fix bug",
 		},
 		{
